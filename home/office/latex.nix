@@ -1,7 +1,7 @@
 { pkgs, pkgs-unstable, ... }:
 
 {
-  home.packages = with pkgs; [ texlive.combined.scheme-full ];
+  home.packages = with pkgs; [ texliveFull ];
 
   programs.vscode.profiles.default = {
     extensions = with pkgs-unstable.vscode-extensions; [
