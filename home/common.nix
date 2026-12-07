@@ -28,7 +28,7 @@
     nixpkgs-fmt
     nodejs
     gcc
-    discord-ptb
+    discord
     (prismlauncher.override {
       additionalPrograms = [ ffmpeg ];
     })

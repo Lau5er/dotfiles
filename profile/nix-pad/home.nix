@@ -51,7 +51,7 @@ in
     gcc
     clang-tools
     #    protonup
-    discord-ptb
+    discord
     (prismlauncher.override {
       additionalPrograms = [ ffmpeg ];
     })
