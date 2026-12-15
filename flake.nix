@@ -45,24 +45,6 @@
 
     in
     {
-      nixosConfigurations.nix-pad = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit pkgs-unstable; };
-        modules = [
-          ./profile/nix-pad/configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              users.lauser = import ./profile/nix-pad/home.nix;
-              backupFileExtension = "backup";
-              extraSpecialArgs = { inherit pkgs-unstable vscode-extensions; };
-            };
-          }
-        ];
-      };
-      
       nixosConfigurations.brobook = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit pkgs-unstable; };
