@@ -8,20 +8,21 @@
     python3Packages.virtualenv
   ];
 
-  # 2. VS Code Ergänzungen
+  # VS Code additions
   programs.vscode.profiles.default = {
 
-    # PlatformIO spezifische Settings
+    # PlatformIO-specific settings
     userSettings = {
-      "platformio-ide.useBuiltinPIOCore" = true;
+      "platformio-ide.useBuiltinPIOCore" = false;
       "platformio-ide.useBuiltinPython" = false;
+      "platformio-ide.customPATH" = "/run/wrappers/bin:/home/lauser/.nix-profile/bin:/nix/profile/bin:/home/lauser/.local/state/nix/profile/bin:/etc/profiles/per-user/lauser/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin";
     };
 
-    # C++ und PlatformIO Extensions
+    # C++ and PlatformIO extensions
     extensions = with pkgs-unstable.vscode-extensions; [
       ms-vscode.cpptools # C++ Support
     ]
-    # PlatformIO Extension vom Marketplace
+    # PlatformIO extension from the Marketplace
     ++ pkgs-unstable.vscode-utils.extensionsFromVscodeMarketplace [
       {
         name = "platformio-ide";

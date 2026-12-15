@@ -1,12 +1,8 @@
-{ pkgs-unstable, vscode-extensions, ... }:
+{ pkgs-unstable, ... }:
 
 {
-  programs.vscode.profiles.default.extensions =
-    with vscode-extensions.vscode-marketplace; [
-      espressif.esp-idf-extension
-    ] ++ (with pkgs-unstable.vscode-extensions; [
-      # Optional: Complementary extensions for embedded development
-      ms-vscode.cmake-tools
-      ms-vscode.makefile-tools
-    ]);
+  programs.vscode.profiles.default.extensions = with pkgs-unstable.vscode-extensions; [
+    ms-vscode.cmake-tools
+    ms-vscode.makefile-tools
+  ];
 }
