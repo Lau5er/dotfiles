@@ -9,7 +9,7 @@
 
       "Homepage" = {
         "URL" = "http://dxp4800plus:3000/";
-        # WIEDER GEÄNDERT: Stellt deine Tabs beim Browserstart wieder her
+        # Restore previous tabs on browser start
         "StartPage" = "previous-session";
       };
 

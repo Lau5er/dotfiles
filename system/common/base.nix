@@ -5,15 +5,15 @@
     ../docker.nix
     ../numlock.nix
     ../gaming/steam.nix
-    ../l490/bluetooth.nix
+    ../general/bluetooth.nix
     ../general/generationCleanup.nix
     ../services/tailscale.nix
     ../general/desktop.nix
     ../general/firefox.nix
-    ../general/iscsi.nix
     ../general/printing.nix
     ../development/platformio.nix
     ../services/ollama.nix
+    ../services/languagetool.nix
   ];
 
   boot.loader.systemd-boot.enable = true;

@@ -2,9 +2,7 @@
 
 {
   home.packages = with pkgs; [
-    # ... deine anderen Pakete ...
-
-    # Ersetze "orca-slicer" durch diesen Block:
+    # orca-slicer wrapped with an English locale
     (symlinkJoin {
       name = "orca-slicer";
       paths = [ orca-slicer ];

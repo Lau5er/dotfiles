@@ -4,20 +4,22 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ../../system/common/base.nix
-      ../../system/general/fingerprint.nix
-      ../../system/services/wifi.nix
+      ../../system/general/iscsi.nix
+      ../../system/brobook/fingerprint.nix
+      ../../system/brobook/wifi.nix
+      ../../system/brobook/usb-dock.nix
 
     #  ../../system/development/stm32.nix
     ];
 
-  #For Bios update
+  # For BIOS updates
   services.fwupd.enable = true;
   boot.kernelModules = [ "sg" ];
 
   boot.initrd.luks.devices."luks-2e946b90-1c34-4930-a20c-0d7cd0bc654e".device = "/dev/disk/by-uuid/2e946b90-1c34-4930-a20c-0d7cd0bc654e";
   networking.hostName = "brobook"; # Define your hostname.
 
-  networking.firewall.allowedTCPPorts = [ 3923 8081 5114 ];
+  networking.firewall.allowedTCPPorts = [ 3923 5114 ];
 
   hardware.graphics.enable = true;
   hardware.enableRedistributableFirmware = true;
@@ -31,12 +33,6 @@
 #    '')
 #    pkgs.linux-firmware
 #  ];
-
-  services.languagetool = {
-    enable = true;
-    public = true;
-    allowOrigin = "*";
-  };
 
   services.ollama-custom = {
     enable = false;
@@ -60,13 +56,14 @@
   programs.twindesk = {
     enable = true;
     openFirewall = true;
+    user = "lauser";
   };
 
-  # Fremd-Binaries (JetBrains Toolbox, Android Studio, Emulator) mit nötigen libs starten
+  # Run foreign binaries (JetBrains Toolbox, Android Studio, emulator) with the libs they need
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      # Basis-GUI/X11
+      # Base GUI/X11
       libx11
       libxcb
       libxext
@@ -85,7 +82,7 @@
       libxcursor
       libice
       libsm
-      # XCB-Helfer
+      # XCB helpers
       libxcb-util
       libxcb-cursor
       libxcb-image
@@ -93,13 +90,13 @@
       libxcb-render-util
       libxshmfence
       libxkbfile
-      # Grafik
+      # Graphics
       libGL
       libGLU
       libdrm
       mesa
       libgbm
-      # Schrift & Bilder
+      # Fonts & images
       fontconfig
       freetype
       libpng
@@ -108,7 +105,7 @@
       # Audio
       pulseaudio
       alsa-lib
-      # Sonstiges (Qt-WebEngine/Emulator)
+      # Misc (Qt WebEngine/emulator)
       nss
       nspr
       expat
@@ -165,6 +162,8 @@
     LANG = "de_DE.UTF-8";
   };
 
+   environment.etc."xdg/openvfs/config.json".source = "${pkgs.openvfs}/etc/xdg/openvfs/config.json";
+
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "de_DE.UTF-8";
     LC_IDENTIFICATION = "de_DE.UTF-8";
@@ -201,7 +200,7 @@
 
   nixpkgs.config.permittedInsecurePackages = [ "pnpm-10.29.2" "electron-40.10.5" ];
 
-  # Temporäre Site-Sperre: true = YouTube + Instagram blockiert
+  # Temporary site block: true = YouTube + Instagram blocked
   networking.extraHosts = lib.mkIf false ''
     127.0.0.1 youtube.com www.youtube.com m.youtube.com
     127.0.0.1 instagram.com www.instagram.com

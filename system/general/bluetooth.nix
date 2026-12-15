@@ -16,7 +16,7 @@
       };
     };
   };
-  # Erzwingt Bluetooth-Blockade beim Start (KDE-Override)
+  # Force-block Bluetooth on boot (overrides KDE)
   systemd.services.bluetooth-kill-on-boot = {
     description = "Block Bluetooth on boot";
     wantedBy = [ "multi-user.target" ];

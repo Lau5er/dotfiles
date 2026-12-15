@@ -8,7 +8,7 @@
 
     profiles.default = {
 
-      # Allgemeine Einstellungen (Optik, Datenschutz)
+      # General settings (appearance, privacy)
       userSettings = {
         "telemetry.telemetryLevel" = "off";
         "update.mode" = "none";
@@ -17,10 +17,10 @@
         "editor.fontSize" = 14;
       };
 
-      # Allgemeine Erweiterungen
+      # General extensions
       extensions = with pkgs-unstable.vscode-extensions; [
-        bbenoist.nix # Nix Syntax Highlighting
-        mkhl.direnv # Direnv Integration
+        bbenoist.nix # Nix syntax highlighting
+        mkhl.direnv # direnv integration
 
         github.copilot-chat
         yzane.markdown-pdf # Markdown PDF Export

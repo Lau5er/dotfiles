@@ -35,7 +35,7 @@
     { device = "/swapfile"; size = 16384; }
   ];
 
-  networking.firewall.allowedTCPPorts = [ 8081 8000 5114 ];
+  networking.firewall.allowedTCPPorts = [ 8000 5114 ];
 
   i18n.defaultLocale = "en_US.UTF-8";
 
@@ -86,14 +86,9 @@
 
   hardware.enableRedistributableFirmware = true;
 
-  services.languagetool = {
-    enable = true;
-    public = true;
-    allowOrigin = "*";
-  };
-
   programs.twindesk = {
     enable = true;
+    user = "lauser";
   };
 
   environment.systemPackages = with pkgs; [

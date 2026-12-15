@@ -1,40 +1,40 @@
 { pkgs, ... }:
 
 let
-  # UGREEN NAS Adresse (läuft über Tailscale)
+  # UGREEN NAS address (via Tailscale)
   ugreenHost = "100.90.134.75";
 in
 
 {
   # ---------------------------------------------------------
-  # iSCSI & NAS Konfiguration (Laptop-freundlich)
+  # iSCSI & NAS configuration (laptop-friendly)
   # ---------------------------------------------------------
 
   boot.kernelModules = [ "iscsi_tcp" ];
 
   services.openiscsi = {
     enable = true;
-    # WICHTIG: Dieser Name muss immer gleich bleiben!
-    # Wenn du NixOS neu installierst, darf sich dieser Name nicht ändern,
-    # sonst erkennt das NAS dich nicht mehr.
+    # IMPORTANT: this name must never change!
+    # Keep it across NixOS reinstalls, otherwise the NAS no longer recognises
+    # this client. Only one machine may use this target (ext4 is not a cluster FS).
     name = "iqn.2024-11.com.nixos:laptop-client";
     discoverPortal = ugreenHost;
 
-    # HIER IST DER FIX FÜR WLAN / ABBRÜCHE:
+    # Fix for Wi-Fi drops / disconnects:
     extraConfig = ''
-      # Wenn die Verbindung weg ist: Warte 120 Sekunden, bevor du die Festplatte "tötest".
-      # Standard ist oft nur 5-15 Sekunden, was bei WLAN zu wenig sein kann.
+      # When the connection drops, wait 120 s before failing the disk.
+      # The default is often only 5-15 s, which is too short on Wi-Fi.
       node.session.timeo.replacement_timeout = 120
 
-      # Prüfe die Verbindung alle 5 Sekunden (Heartbeat)
+      # Check the connection every 5 s (heartbeat)
       node.conn[0].timeo.noop_out_interval = 5
       
-      # Wenn 5 Sekunden keine Antwort auf Heartbeat kommt, versuche Neuverbindung
+      # Reconnect if a heartbeat gets no answer within 5 s
       node.conn[0].timeo.noop_out_timeout = 5
     '';
   };
 
-  # Der Login-Service (leicht angepasst, damit er nicht nervt, wenn du weg bist)
+  # Login service (tuned so it doesn't get in the way when away from home)
   systemd.services.iscsi-login-ugreen = {
     description = "Login to UGREEN iSCSI target";
     after = [ "network-online.target" "iscsid.service" ];
@@ -45,16 +45,16 @@ in
       Type = "oneshot";
       RemainAfterExit = true;
 
-      # 1. Sicherstellen, dass das Netzwerk-Interface wirklich bereit ist
+      # 1. Make sure the network is actually up
       ExecStartPre = "${pkgs.iputils}/bin/ping -c 1 -W 5 ${ugreenHost}";
 
-      # 2. Der "All-in-One" Befehl:
-      # -m discovery: Suche nach Targets
-      # --login: Logge dich sofort ein, wenn du welche findest.
-      # Das vermeidet die "No records found" (19) Fehler-Lücke.
+      # 2. All-in-one command:
+      # -m discovery: look for targets
+      # --login: log in right away when targets are found.
+      # This avoids the "No records found" (19) error gap.
       ExecStart = "${pkgs.openiscsi}/bin/iscsiadm -m discovery -t sendtargets -p ${ugreenHost} --login";
 
-      # Logout beim Herunterfahren
+      # Log out on shutdown
       ExecStop = "${pkgs.openiscsi}/bin/iscsiadm -m node -p ${ugreenHost} --logout";
 
       Restart = "on-failure";
@@ -63,16 +63,16 @@ in
     wantedBy = [ "multi-user.target" ];
   };
 
-  # Der Mount-Point (Das Herzstück der Strategie)
+  # Mount point
   fileSystems."/home/lauser/NAS-Backup" = {
-    device = "/dev/disk/by-uuid/01cbd554-e74b-4851-862e-cf0fda499ad9"; # <-- Deine UUID von vorhin!
+    device = "/dev/disk/by-uuid/01cbd554-e74b-4851-862e-cf0fda499ad9"; 
     fsType = "ext4";
     options = [
-      "_netdev" # Sagt: Das ist ein Netzwerkgerät
-      "nofail" # Sagt: Boot weiter, auch wenn es fehlt! (WICHTIG)
-      "x-systemd.automount" # Sagt: Verbinde erst, wenn ich draufklicke!
-      "x-systemd.idle-timeout=600" # Trennt die Verbindung nach 60 Sek Inaktivität (spart Strom)
-      "x-systemd.device-timeout=5s" # Wenn Gerät nicht da, gib nach 5 Sek auf (statt 90)
+      "_netdev" # network device
+      "nofail" # keep booting if it's missing (important)
+      "x-systemd.automount" # only connect on first access
+      "x-systemd.idle-timeout=600" # unmount after 10 min idle (saves power)
+      "x-systemd.device-timeout=5s" # give up after 5 s if the device is missing (instead of 90)
       "errors=remount-ro"
     ];
   };
