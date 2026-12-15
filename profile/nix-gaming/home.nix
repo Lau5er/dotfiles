@@ -1,28 +1,14 @@
 { config, pkgs, pkgs-unstable, ... }:
 
-let
-  dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/config";
-  create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
-  configs = {
-    nvim = "nvim";
-  };
-in
-
 {
   imports = [
     ../../home/git.nix
     ../../home/common.nix
+    ../../home/nvim.nix
     ../../home/jetbrains-toolbox.nix
   ];
 
-  xdg.configFile = (builtins.mapAttrs
-    (name: subpath: {
-      source = create_symlink "${dotfiles}/${subpath}";
-    })
-    configs)
-    // {
-      "opencode/opencode.json".source = ./opencode.json;
-    };
+  xdg.configFile."opencode/opencode.json".source = ./opencode.json;
 
   home.packages = with pkgs; [
     protonup-ng

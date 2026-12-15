@@ -17,25 +17,40 @@
     '';
     shellAliases = {
       btw = "echo i use nixos, btw";
-      #      resw = "nixos-rebuild switch --flakes ~/nixos-dotfiles#nix-gaming";
+      # Rebuild the current host; $(hostname) is resolved at runtime
+      reb = "sudo nixos-rebuild switch --flake ~/dotfiles#$(hostname) --show-trace";
     };
   };
 
   home.packages = with pkgs; [
-    neovim
-    ripgrep
     nil
     nixpkgs-fmt
     nodejs
+    claude-code
     gcc
     discord
+    hunspellDicts.de_DE
+    hunspellDicts.en_US
     (prismlauncher.override {
       additionalPrograms = [ ffmpeg ];
     })
     nextcloud-client
-    thunderbird
     signal-desktop
     spotify
     vlc
   ];
+
+  programs.thunderbird = {
+    enable = true;
+    policies.Preferences = {
+      "mail.spellcheck.inline" = {
+        Value = true;
+        Status = "default";
+      };
+      "spellchecker.dictionary" = {
+        Value = "de-DE";
+        Status = "default";
+      };
+    };
+  };
 }

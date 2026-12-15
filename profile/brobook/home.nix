@@ -1,11 +1,6 @@
 { config, pkgs, pkgs-unstable, plasma-manager, ... }:
 
 let
-  dotfiles = "${config.home.homeDirectory}/dotfiles";
-  create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
-  configs = {
-    nvim = "profile/brobook/config/nvim";
-  };
   kp-unlock-script = pkgs.writeShellScriptBin "kp-unlock" ''
     ${pkgs.libsecret}/bin/secret-tool lookup database keepass | ${pkgs.keepassxc}/bin/keepassxc --pw-stdin "$HOME/Nextcloud/Keepass/Linus-21.kdbx"
   '';
@@ -14,6 +9,7 @@ in
 {
   imports = [
     ../../home/common.nix
+    ../../home/nvim.nix
     ../../home/jetbrains-toolbox.nix
     ../../home/git.nix
     ../../home/office/libreOffice.nix
@@ -43,12 +39,6 @@ in
     Install.WantedBy = [ "default.target" ];
   };
 
-  xdg.configFile = builtins.mapAttrs
-    (name: subpath: {
-      source = create_symlink "${dotfiles}/${subpath}";
-    })
-    configs;
-
   home.packages = with pkgs; [
     clang-tools
     teams-for-linux
@@ -62,7 +52,7 @@ in
   xdg.desktopEntries.keepass-fingerprint = {
     name = "KeePass Fingerprint";
     genericName = "Passwort-Manager";
-    # Wir nutzen hier den Pfad zum Skript aus dem Nix-Store
+    # Use the script's path in the Nix store
     exec = "${kp-unlock-script}/bin/kp-unlock";
     icon = "keepassxc";
     terminal = false;
