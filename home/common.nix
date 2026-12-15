@@ -14,6 +14,12 @@
         export DRI_DRIVER_PATH LD_LIBRARY_PATH QT_QPA_PLATFORM=xcb
         exec ~/Android/Sdk/emulator/emulator -avd Pixel_10_Pro_XL
       }
+
+      # GitHub token for the Claude Code GitHub plugin, taken from `gh auth login`
+      if command -v gh >/dev/null && token="$(gh auth token 2>/dev/null)"; then
+        export GITHUB_PERSONAL_ACCESS_TOKEN="$token"
+      fi
+      unset token
     '';
     shellAliases = {
       btw = "echo i use nixos, btw";
@@ -21,6 +27,8 @@
       reb = "sudo nixos-rebuild switch --flake ~/dotfiles#$(hostname) --show-trace";
     };
   };
+
+  programs.gh.enable = true;
 
   home.packages = with pkgs; [
     nil

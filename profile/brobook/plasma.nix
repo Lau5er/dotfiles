@@ -39,6 +39,18 @@ in
       lookAndFeel = "org.kde.breezedark.desktop";
     };
 
+    # Regional settings: English UI, German formats.
+    # Only use locales that exist in glibc (see i18n.supportedLocales);
+    # Plasma's own picks like en_DE / en_150 make perl & co. print locale warnings.
+    configFile."plasma-localerc".Formats = {
+      LANG = "en_US.UTF-8";
+      LC_ADDRESS = "de_DE.UTF-8";
+      LC_MEASUREMENT = "de_DE.UTF-8";
+      LC_MONETARY = "de_DE.UTF-8";
+      LC_PAPER = "de_DE.UTF-8";
+      LC_TIME = "de_DE.UTF-8";
+    };
+
     panels = [
       (panelConfig // { screen = 0; })
       (panelConfig // { screen = 1; })
