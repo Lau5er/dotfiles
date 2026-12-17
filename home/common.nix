@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   home.username = "lauser";
@@ -36,7 +36,19 @@
     nodejs
     claude-code
     gcc
-    discord
+    # Discord 1.0.171 dropped the legacy module updater: with no updater it only
+    # loads modules from build_info.json's localModulesRoot, which nixpkgs doesn't
+    # set yet ("Cannot find module 'discord_desktop_core'"). Remove once fixed upstream.
+    (discord.override {
+      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          info=$out/opt/Discord/resources/build_info.json
+          ${lib.getExe jq} --arg root "$out/opt/Discord/modules" \
+            '. + { localModulesRoot: $root, disableUpdater: true }' "$info" > "$info.tmp"
+          mv "$info.tmp" "$info"
+        '';
+      });
+    })
     hunspellDicts.de_DE
     hunspellDicts.en_US
     (prismlauncher.override {
