@@ -40,8 +40,8 @@ in
     after = [ "network-online.target" "iscsid.service" ];
     wants = [ "network-online.target" "iscsid.service" ];
     before = [ "remote-fs.target" ];
-    # Give up after 5 tries in 10 min when the NAS is unreachable (e.g. away from home)
-    unitConfig = { StartLimitIntervalSec = 600; StartLimitBurst = 5; };
+    # Never give up, so the NAS still connects after booting away from home; retry slowly instead
+    unitConfig.StartLimitIntervalSec = 0;
 
     serviceConfig = {
       Type = "oneshot";
@@ -60,7 +60,7 @@ in
       ExecStop = "${pkgs.openiscsi}/bin/iscsiadm -m node -p ${ugreenHost} --logout";
 
       Restart = "on-failure";
-      RestartSec = "60s";
+      RestartSec = "5min";
     };
     wantedBy = [ "multi-user.target" ];
   };
