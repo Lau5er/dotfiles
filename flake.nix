@@ -7,10 +7,6 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-vscode-extensions = {
-      url = "github:nix-community/nix-vscode-extensions";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -18,13 +14,15 @@
     };
     snapmaker-orca = {
       url = "github:Lau5er/nix-snapmaker-orca";
+      # must match the system mesa, otherwise EGL fails and the UI stays grey
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     copyparty = {
       url = "github:9001/copyparty";
     };
   };
 
-  outputs = { self, nixpkgs, twindesk, home-manager, nixpkgs-unstable, nix-vscode-extensions, plasma-manager, snapmaker-orca, copyparty, ... }:
+  outputs = { self, nixpkgs, twindesk, home-manager, nixpkgs-unstable, plasma-manager, snapmaker-orca, copyparty, ... }:
     let
       system = "x86_64-linux";
       pkgs-unstable = import nixpkgs-unstable {
@@ -35,7 +33,6 @@
           rocmSupport = true;
         };
       };
-      vscode-extensions = nix-vscode-extensions.extensions.${system};
       twindeskPackage = twindesk.packages.${system}.default.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
           mkdir -p "$out/share/twindesk/shared/lang"
@@ -60,7 +57,7 @@
               useUserPackages = true;
               users.lauser = import ./profile/brobook/home.nix;
               backupFileExtension = "backup";
-              extraSpecialArgs = { inherit pkgs-unstable vscode-extensions plasma-manager; };
+              extraSpecialArgs = { inherit pkgs-unstable plasma-manager; };
             };
           }
           ({ pkgs, ... }: {
@@ -73,7 +70,8 @@
                 postBuild = ''
                   wrapProgram $out/bin/snapmaker-orca \
                     --set LC_ALL C.UTF-8 \
-                    --set LANG C.UTF-8
+                    --set LANG C.UTF-8 \
+                    --set GDK_BACKEND x11  # GL canvas stays grey on native Wayland
                 '';
               };
             };
@@ -96,7 +94,7 @@
               useUserPackages = true;
               users.lauser = import ./profile/nix-gaming/home.nix;
               backupFileExtension = "backup";
-              extraSpecialArgs = { inherit pkgs-unstable vscode-extensions; };
+              extraSpecialArgs = { inherit pkgs-unstable; };
             };
           }
         ];

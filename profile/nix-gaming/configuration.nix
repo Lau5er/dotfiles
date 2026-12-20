@@ -6,7 +6,7 @@
       ./hardware-configuration.nix
       ../../system/common/base.nix
       ../../system/nvidia/suspend.nix
-      ../../system/virtualisation/kali.nix
+      ../../system/virtualisation/libvirt.nix
       ../../system/loq/wifi.nix
       ../../system/loq/backlight.nix
     ];

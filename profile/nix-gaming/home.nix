@@ -15,9 +15,4 @@
     keepassxc
     heroic
   ];
-
-  home.sessionVariables = {
-    STEAM_EXTRAA_COMPAT_TOOLS_PATHS =
-      "\${HOME}/.steam/root/compatibilitytools.d";
-  };
 }

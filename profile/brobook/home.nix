@@ -59,5 +59,4 @@ in
     categories = [ "Utility" ];
   };
 
-  xsession.numlock.enable = true;
 }

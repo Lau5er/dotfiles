@@ -22,7 +22,6 @@
   networking.firewall.allowedTCPPorts = [ 3923 5114 ];
 
   hardware.graphics.enable = true;
-  hardware.enableRedistributableFirmware = true;
 #  hardware.firmware = [
 #    (pkgs.runCommand "fix-yellow-carp-dmcub" {} ''
 #      mkdir -p $out/lib/firmware/amdgpu
@@ -45,9 +44,6 @@
     extraGroups = [ "networkmanager" "docker" "dialout" "plugdev" "video" ]; # Enable 'sudo' for the user.
   };
 
-  programs.firefox = {
-    package = pkgs.firefox;
-  };
   programs.ausweisapp = {
     enable = true;
     openFirewall = true;
@@ -133,7 +129,6 @@
     copyparty
     android-tools
     brightnessctl
-    aider-chat
     (pkgs-unstable.darktable.override {
     withAi = true;
     onnxruntime = pkgs-unstable.onnxruntime.override { rocmSupport = false; };
@@ -157,10 +152,6 @@
 
   security.pam.services.login.enableKwallet = true;
   security.pam.services.kde.enableKwallet = true;
-
-  environment.variables = {
-    LANG = "de_DE.UTF-8";
-  };
 
    environment.etc."xdg/openvfs/config.json".source = "${pkgs.openvfs}/etc/xdg/openvfs/config.json";
 

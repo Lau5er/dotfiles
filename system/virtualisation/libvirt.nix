@@ -32,7 +32,6 @@ in
     virt-manager
     virt-viewer
     spice-gtk
-    curl
   ];
 
   # libvirtd does not auto-create the default NAT network on NixOS,

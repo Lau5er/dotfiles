@@ -1,2 +1,0 @@
-sudo nixos-rebuild switch --flake ~/dotfiles/#profile --show-trace
-sudo nix flake update

@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, vscode-extensions, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
   programs.vscode = {
