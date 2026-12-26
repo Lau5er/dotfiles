@@ -17,8 +17,8 @@
     '';
     shellAliases = {
       btw = "echo i use nixos, btw";
-      # Rebuild the current host; $(hostname) is resolved at runtime
-      reb = "sudo nixos-rebuild switch --flake ~/dotfiles#$(hostname) --show-trace";
+      # Rebuild the current host via nh (flake from NH_FLAKE, host auto-detected, asks for sudo itself, shows package diff)
+      reb = "nh os switch --show-trace";
       # GitHub token for the Claude Code GitHub plugin, only for claude (not every shell process)
       claude = "GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token 2>/dev/null) claude";
     };
