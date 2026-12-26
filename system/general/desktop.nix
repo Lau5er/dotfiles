@@ -26,8 +26,11 @@
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     konsole
     elisa
-    kmail
-    kontact
     ktnef
   ];
+
+  # Plasma enables these by default; excludePackages can't remove them
+  programs.kde-pim.enable = false; # kmail, kontact, merkuro, akonadi
+  services.orca.enable = false; # screen reader, force-enables speechd
+  services.speechd.enable = false; # text-to-speech, pulls ~0.7 GB of mbrola voices
 }
