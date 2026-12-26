@@ -22,7 +22,6 @@
         bbenoist.nix # Nix syntax highlighting
         mkhl.direnv # direnv integration
 
-        github.copilot-chat
         yzane.markdown-pdf # Markdown PDF Export
       ];
     };
