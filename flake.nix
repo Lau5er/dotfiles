@@ -69,8 +69,8 @@
                 buildInputs = [ pkgs.makeWrapper ];
                 postBuild = ''
                   wrapProgram $out/bin/snapmaker-orca \
-                    --set LC_ALL C.UTF-8 \
-                    --set LANG C.UTF-8 \
+                    --set LC_ALL en_US.UTF-8 \
+                    --set LANG en_US.UTF-8 \
                     --set GDK_BACKEND x11  # GL canvas stays grey on native Wayland
                 '';
               };
