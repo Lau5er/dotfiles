@@ -154,11 +154,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798068653,
-        "narHash": "sha256-fHXLK52hZozJmiXTMb0o3t+2/NrIOftQ64ch0+His40=",
+        "lastModified": 1798716123,
+        "narHash": "sha256-zivoNoIiKmyBC4c1NWyAK5fSjDsC0yKCK6NopqFOQoA=",
         "owner": "Lau5er",
         "repo": "nix-snapmaker-orca",
-        "rev": "1dc44feb68a08f1a837a0d7f0f65c415f0b8caef",
+        "rev": "957eb4e40fc7678f39efc4fa54170e41329cad7b",
         "type": "github"
       },
       "original": {

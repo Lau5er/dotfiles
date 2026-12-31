@@ -60,23 +60,10 @@
               extraSpecialArgs = { inherit pkgs-unstable plasma-manager; };
             };
           }
-          ({ pkgs, ... }: {
-            programs.snapmaker-orca = {
-              enable = true;
-              package = pkgs.symlinkJoin {
-                name = "snapmaker-orca";
-                paths = [ snapmaker-orca.packages.${system}.snapmaker-orca ];
-                buildInputs = [ pkgs.makeWrapper ];
-                postBuild = ''
-                  wrapProgram $out/bin/snapmaker-orca \
-                    --set LC_ALL en_US.UTF-8 \
-                    --set LANG en_US.UTF-8 \
-                    --set GDK_BACKEND x11  # GL canvas stays grey on native Wayland
-                '';
-              };
-            };
+          {
+            programs.snapmaker-orca.enable = true;
             nixpkgs.overlays = [ copyparty.overlays.default ];
-          })
+          }
         ];
       };
 
