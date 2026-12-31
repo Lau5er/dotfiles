@@ -21,6 +21,8 @@
       reb = "nh os switch --show-trace";
       # GitHub token for the Claude Code GitHub plugin, only for claude (not every shell process)
       claude = "GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token 2>/dev/null) claude";
+      # Authenticated flake update, avoids GitHub's 60 requests/h anonymous rate limit
+      nfu = ''NIX_CONFIG="access-tokens = github.com=$(gh auth token)" nix flake update'';
     };
   };
 
